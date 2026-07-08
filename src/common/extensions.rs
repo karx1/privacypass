@@ -105,12 +105,12 @@ impl ExpirationTimestamp {
     /// Returns an error if the extension has the wrong type or invalid data.
     pub fn from_extension(extension: &Extension) -> Result<Self, ExpirationExtensionError> {
         if extension.extension_type() != ExtensionType::EXPIRATION {
-            return Err(ExpirationExtensionError::InvalidExpirationExtensionType);
+            return Err(ExpirationExtensionError::InvalidType);
         }
 
         let data = extension.extension_data();
         if data.len() != 16 {
-            return Err(ExpirationExtensionError::InvalidExpirationExtensionData);
+            return Err(ExpirationExtensionError::InvalidData);
         }
 
         let mut timestamp_precision = [0u8; 8];
@@ -236,7 +236,7 @@ impl Extensions {
             .filter(|extension| extension.extension_type() == ExtensionType::EXPIRATION)
         {
             if expiration.is_some() {
-                return Err(ExpirationExtensionError::DuplicateExpirationExtension);
+                return Err(ExpirationExtensionError::DuplicateExpiration);
             }
             expiration = Some(ExpirationTimestamp::from_extension(extension)?);
         }
@@ -421,7 +421,7 @@ mod tests {
 
         assert_eq!(
             ExpirationTimestamp::from_extension(&extension),
-            Err(ExpirationExtensionError::InvalidExpirationExtensionType)
+            Err(ExpirationExtensionError::InvalidType)
         );
     }
 
@@ -431,7 +431,7 @@ mod tests {
 
         assert_eq!(
             ExpirationTimestamp::from_extension(&extension),
-            Err(ExpirationExtensionError::InvalidExpirationExtensionData)
+            Err(ExpirationExtensionError::InvalidData)
         );
     }
 
@@ -454,7 +454,7 @@ mod tests {
 
         assert_eq!(
             extensions.expiration(),
-            Err(ExpirationExtensionError::DuplicateExpirationExtension)
+            Err(ExpirationExtensionError::DuplicateExpiration)
         );
     }
 }

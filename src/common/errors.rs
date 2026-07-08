@@ -303,11 +303,11 @@ pub enum CreateExtensionsError {
 pub enum ExpirationExtensionError {
     /// Extension type is not the registered Expiration type.
     #[error("Extension type is not Expiration")]
-    InvalidExpirationExtensionType,
+    InvalidType,
     /// Extension data is not exactly one ExpirationTimestamp value.
     #[error("Expiration extension data is invalid")]
-    InvalidExpirationExtensionData,
+    InvalidData,
     /// More than one Expiration extension is present.
     #[error("Duplicate Expiration extension")]
-    DuplicateExpirationExtension,
+    DuplicateExpiration,
 }
